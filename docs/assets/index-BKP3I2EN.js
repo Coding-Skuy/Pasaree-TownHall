@@ -21,26 +21,520 @@ Selengkapnya: ${e.url}
 
 #ChefGenie`:`${n}
 
-${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Mengapa semua biaya harus terlihat sejak awal?`,ringkas:`Harga murah di depan bisa berubah di halaman pembayaran. Pembeli kecewa, penjual kecil ikut terkena.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`mengapa-biaya-harus-terlihat-sejak-awal`,situs:`pasaree`,menit:1,html:`<p>Anda menemukan keripik buatan produsen lokal dengan harga yang pas. Begitu sampai di halaman pembayaran, totalnya sudah berbeda karena ada biaya yang baru muncul di akhir. Banyak orang berhenti di titik ini.</p>
+${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Mengapa semua biaya harus terlihat sejak awal?`,ringkas:`Harga murah di depan bisa berubah di halaman pembayaran. Pembeli kecewa, penjual kecil ikut terkena.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`mengapa-biaya-harus-terlihat-sejak-awal`,situs:`pasaree`,menit:5,html:`<p>Anda menemukan keripik buatan produsen lokal dengan harga yang pas. Begitu sampai di halaman pembayaran, totalnya sudah berbeda karena ada biaya yang baru muncul di akhir. Sebagian orang berhenti di titik ini. Sebagian lagi tetap membayar, tetapi dengan perasaan tidak enak.</p>
+<p>Biaya tambahan sebetulnya wajar. Barang harus diantar, dan pasar digital butuh uang untuk berjalan. Yang membuat kecewa adalah waktu munculnya.</p>
+<h2>Harga di depan bisa membuat kita salah pilih</h2>
+<p>Kebanyakan orang membandingkan harga yang tampil pertama. Kalau sebagian biaya baru terlihat belakangan, perbandingannya sudah keliru sejak awal.</p>
+<p>Misalnya ada dua toko yang menjual keripik singkong dengan ukuran sama. Semua angka di bawah ini angka contoh.</p>
+<table>
+<thead>
+<tr>
+<th>Rincian</th>
+<th>Toko A</th>
+<th>Toko B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Harga barang</td>
+<td>Rp18.000</td>
+<td>Rp15.000</td>
+</tr>
+<tr>
+<td>Ongkos kirim</td>
+<td>Rp10.000</td>
+<td>Rp12.000</td>
+</tr>
+<tr>
+<td>Biaya layanan</td>
+<td>Rp2.000</td>
+<td>Rp2.000</td>
+</tr>
+<tr>
+<td>Biaya pengemasan</td>
+<td>Rp0</td>
+<td>Rp3.000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>Rp30.000</strong></td>
+<td><strong>Rp32.000</strong></td>
+</tr>
+</tbody></table>
+<p>Di halaman depan, Toko B terlihat lebih murah Rp3.000. Setelah semua biaya dihitung, Toko A yang lebih murah Rp2.000.</p>
+<p>Hasilnya bisa berbalik lagi kalau Anda membeli dua bungkus. Anggap ongkos kirim dan biaya lainnya tetap. Toko A menjadi Rp48.000, sedangkan Toko B menjadi Rp47.000. Jadi, toko yang paling murah bergantung pada jumlah yang dibeli. Anda hanya bisa mengetahuinya kalau semua biaya terlihat.</p>
+<h2>Mengapa orang tetap membayar walau kecewa</h2>
+<p>Saat biaya tambahan muncul, pembeli biasanya sudah memilih barang, mengisi alamat, dan memikirkan kapan barangnya tiba. Mengulang dari awal di toko lain terasa melelahkan. Akhirnya, tombol bayar ditekan juga.</p>
+<p>Bagi penjual, pesanan ini terlihat seperti keberhasilan. Namun, pembeli yang merasa terpaksa belum tentu kembali. Ia juga jarang mengirim pesan untuk menjelaskan alasannya. Penjual hanya melihat pesanan yang tidak pernah terulang.</p>
 <h2>Penjual kecil ikut menanggung akibatnya</h2>
-<p>Pembeli yang merasa dikejutkan jarang bertanya biaya itu dari mana. Yang diingat hanya nama tokonya. Penjual yang harganya jujur pun bisa ikut dianggap mahal.</p>
-<p>Penjual juga perlu kejelasan. Ia harus tahu berapa potongan dari setiap penjualan sebelum menetapkan harga, supaya tidak merugi tanpa sadar.</p>
-<h2>Tiga hal yang perlu ditulis terpisah</h2>
-<ul>
-<li><strong>Harga barang</strong>, yang menjadi dasar penghasilan penjual.</li>
-<li><strong>Ongkos kirim</strong>, sesuai pengirimannya.</li>
-<li><strong>Biaya layanan</strong>, yang dibayar pembeli untuk memakai pasar digitalnya.</li>
-</ul>
+<p>Pembeli yang terkejut jarang menelusuri biaya itu berasal dari mana. Bisa jadi biaya tersebut ditetapkan oleh pengelola pasar digital atau jasa kirim. Yang diingat tetap nama tokonya. Penjual yang harganya jujur pun bisa ikut dianggap mahal.</p>
+<p>Ada juga masalah dari sisi lain. Penjual sering baru memahami besarnya potongan setelah uangnya masuk. Misalnya, keripik Rp18.000 dikenai komisi 8 persen. Potongannya Rp1.440, jadi yang diterima Rp16.560. Kalau modal per bungkus Rp16.000, sisanya tinggal Rp560.</p>
+<p>Penjual yang mengetahui potongan ini sejak awal bisa menghitung ulang harganya. Penjual yang baru tahu belakangan mungkin sudah menjual puluhan bungkus hampir tanpa untung.</p>
 <blockquote>
 <p>Harga yang jujur tidak harus paling murah. Yang penting, tidak berubah diam-diam.</p>
 </blockquote>
+<h2>Biaya apa saja yang perlu dipisahkan?</h2>
+<ul>
+<li><strong>Harga barang.</strong> Ini yang menjadi dasar penghasilan penjual. Angkanya harus sama dari halaman produk sampai halaman pembayaran.</li>
+<li><strong>Ongkos kirim.</strong> Besarnya bisa bergantung pada jarak, berat, dan jenis pengiriman. Kalau belum bisa dihitung sebelum alamat diisi, tulis saja begitu.</li>
+<li><strong>Biaya layanan.</strong> Ini dibayar pembeli untuk memakai pasar digitalnya.</li>
+<li><strong>Biaya pilihan.</strong> Contohnya bungkus kado. Biaya ini hanya boleh masuk kalau pembeli memilihnya sendiri.</li>
+</ul>
+<p>Komisi penjual berbeda dari keempatnya. Komisi dipotong dari uang penjual, sehingga perlu dijelaskan kepada penjual sebelum ia membuka lapak. Pembeli tidak membayarnya sebagai baris terpisah, tetapi komisi bisa memengaruhi harga yang ditetapkan penjual.</p>
+<h2>Bagaimana dengan tulisan &quot;gratis ongkir&quot;?</h2>
+<p>Gratis ongkir berarti ada pihak lain yang menanggungnya. Mungkin penjual, pengelola pasar, atau keduanya. Kadang ongkosnya sudah dimasukkan ke harga barang.</p>
+<p>Cara itu sah selama tidak menyesatkan. Yang perlu ditulis adalah syaratnya: minimal belanja berapa, untuk daerah mana, dan sampai kapan. Tulisan besar &quot;gratis ongkir&quot; dengan syarat yang baru terlihat di akhir akan menimbulkan kekecewaan yang sama.</p>
+<p>Kalau Anda penjualnya, hitung dulu sebelum menawarkan. Ongkir Rp10.000 yang Anda tanggung untuk satu bungkus keripik bisa menghabiskan seluruh untungnya. Untuk pembelian lima bungkus, bebannya menjadi Rp2.000 per bungkus. Karena itu, batas minimal belanja sering lebih masuk akal daripada gratis untuk semua pesanan.</p>
+<h2>Kalau Anda berjualan lewat pesan singkat</h2>
+<p>Banyak penjual rumahan menerima pesanan lewat WhatsApp. Di sini tidak ada halaman pembayaran, jadi kejelasannya bergantung pada cara Anda menulis.</p>
+<p>Jawaban seperti &quot;harganya 18 ribu, Kak&quot; sering disusul kebingungan saat ongkirnya disebut. Coba kirim rincian lengkap sebelum meminta pembayaran. Contohnya:</p>
+<ol>
+<li>Keripik singkong balado, 2 bungkus x Rp18.000 = Rp36.000</li>
+<li>Ongkir ke alamat Anda = Rp10.000</li>
+<li>Total yang dibayar = Rp46.000</li>
+<li>Dikirim besok pagi setelah pembayaran diterima</li>
+</ol>
+<p>Simpan susunan ini sebagai pesan siap pakai, lalu ganti angkanya. Pembeli bisa memeriksa hitungannya, dan Anda punya catatan kalau nanti ada pertanyaan.</p>
+<p>Kalau harga harus naik karena bahan mahal, sampaikan sebelum pesanan disetujui. Pesanan yang sudah disepakati sebaiknya tetap memakai harga lama.</p>
 <h2>Cara memeriksanya saat berbelanja</h2>
 <ol>
-<li>Bandingkan harga di halaman produk dengan harga barang di halaman pembayaran.</li>
+<li>Bandingkan harga di halaman produk dengan harga barang di halaman pembayaran. Keduanya harus sama.</li>
+<li>Lihat ukuran atau berat bersihnya. Harga murah untuk 100 gram belum tentu lebih hemat daripada harga sedikit lebih tinggi untuk 150 gram.</li>
 <li>Baca rincian biaya sebelum menekan tombol bayar.</li>
-<li>Bandingkan total akhirnya, bukan hanya harga di depan.</li>
+<li>Periksa apakah ada tambahan yang sudah tercentang, padahal Anda tidak memintanya.</li>
+<li>Bandingkan total akhirnya dengan toko lain untuk jumlah barang yang sama.</li>
+<li>Simpan tangkapan layar rincian pembayaran sampai barang diterima.</li>
 </ol>
+<p>Kalau ada biaya yang tidak jelas, tanyakan dulu. Penjual atau pengelola yang jujur bisa menjelaskan biaya itu untuk apa.</p>
 <h2>Rencana kami di Pasaree</h2>
-<p>Pasaree dirancang untuk pedagang keliling, pedagang pasar tradisional, dan produsen lokal. Harga barang yang tampil harus sama dengan harga barang yang dibayar. Ongkir dan biaya layanan ditulis terpisah. Lapak dan produknya juga diperiksa sebelum tayang.</p>
-<p>Pasaree masih kami siapkan dan belum dibuka untuk umum. Kalau Anda berjualan, biaya apa yang paling sering membuat bingung?</p>
+<p>Pasaree sedang kami siapkan sebagai pasar digital untuk pedagang keliling, pedagang pasar tradisional, dan produsen lokal. Dalam rancangannya, harga barang yang tampil wajib sama dengan harga barang yang dibayar. Ongkir dan biaya layanan ditulis terpisah.</p>
+<p>Besar biaya layanan dan komisinya belum kami tetapkan. Saat Pasaree dibuka nanti, keduanya akan ditulis sebelum pembeli membayar dan sebelum penjual membuka lapak. Angka pada contoh di atas bukan tarif Pasaree.</p>
+<p>Untuk sementara, coba buka riwayat belanja terakhir Anda dan lihat rinciannya. Berapa bagian yang benar-benar untuk barang? Dari situ biasanya terlihat biaya mana yang selama ini luput dari perhatian.</p>
+`},{judul:`Menghitung harga jual sambal rumahan agar tidak rugi`,ringkas:`Hitung bahan, kemasan, tenaga, dan komisi satu per satu, lengkap dengan contoh angka dari satu kali masak.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`2`,draf:!1,id:`menghitung-harga-jual-produk-rumahan`,situs:`pasaree`,menit:5,html:`<p>Sambal buatan Anda laku. Setiap minggu ada yang memesan. Anehnya, saat harus membeli cabai lagi, uangnya selalu terasa kurang.</p>
+<p>Keadaan ini sering terjadi karena harga ditentukan dengan melihat toko sebelah atau dikira-kira. Mari kita hitung dari awal dengan satu contoh: sekali memasak yang menghasilkan 20 botol sambal. Semua angka di tulisan ini angka contoh. Gantilah dengan catatan belanja Anda sendiri.</p>
+<h2>Langkah 1: Catat semua yang keluar</h2>
+<table>
+<thead>
+<tr>
+<th>Biaya sekali masak</th>
+<th>Jumlah</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cabai, bawang, minyak, bumbu</td>
+<td>Rp240.000</td>
+</tr>
+<tr>
+<td>Botol, segel, dan label</td>
+<td>Rp50.000</td>
+</tr>
+<tr>
+<td>Tenaga, 4 jam x Rp15.000</td>
+<td>Rp60.000</td>
+</tr>
+<tr>
+<td>Gas, listrik, transportasi, alat</td>
+<td>Rp30.000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>Rp380.000</strong></td>
+</tr>
+</tbody></table>
+<p>Baris tenaga paling sering dikosongkan. Alasannya, &quot;kan dikerjakan sendiri&quot;. Padahal, kalau suatu hari Anda sakit atau pesanan bertambah, orang yang membantu harus dibayar. Harga yang tidak memuat upah akan sulit menanggungnya.</p>
+<p>Baris terakhir juga sering terlupa. Gas mungkin terpakai sebagian untuk masak keluarga. Perkirakan saja bagiannya. Untuk alat, bagi harga belinya dengan perkiraan berapa kali alat itu dipakai. Blender Rp600.000 yang diperkirakan bertahan untuk 200 kali masak berarti Rp3.000 sekali masak.</p>
+<h2>Langkah 2: Bagi dengan jumlah yang benar-benar terjual</h2>
+<p>Total Rp380.000 dibagi 20 botol hasilnya Rp19.000. Namun, apakah semuanya terjual? Mungkin ada satu botol yang bocor, dipakai untuk mencicipi, atau diberikan sebagai contoh.</p>
+<p>Kalau yang bisa dijual 19 botol, modalnya menjadi Rp380.000 : 19 = <strong>Rp20.000 per botol</strong>. Selisih Rp1.000 ini nyata, dan harus ditutup oleh botol lainnya.</p>
+<p>Kita pakai angka Rp20.000 untuk langkah berikutnya.</p>
+<h2>Langkah 3: Bedakan untung dari modal dan dari harga jual</h2>
+<p>&quot;Untung 30 persen&quot; bisa berarti dua hal yang berbeda.</p>
+<p><strong>Dihitung dari modal.</strong> Modal Rp20.000 ditambah 30 persen, yaitu Rp6.000. Harga jualnya Rp26.000. Dalam istilah usaha, tambahan ini disebut <em>markup</em>.</p>
+<p><strong>Dihitung dari harga jual.</strong> Anda ingin 30 persen dari uang yang dibayar pembeli menjadi untung. Berarti modal adalah 70 persen dari harga. Hitungannya Rp20.000 : 0,70 = sekitar Rp28.600. Ukuran ini disebut <em>margin</em>.</p>
+<p>Harga pada cara pertama memang memberi untung 30 persen dari modal. Akan tetapi, kalau dilihat dari harga jualnya, untung itu hanya Rp6.000 : Rp26.000, atau sekitar 23 persen.</p>
+<p>Kedua cara boleh dipakai. Masalah muncul kalau tertukar. Misalnya, Anda memberi diskon 25 persen karena merasa punya untung 30 persen. Harga Rp26.000 turun menjadi Rp19.500, sudah di bawah modal. Diskon dihitung dari harga jual, jadi harus dibandingkan dengan untung dari harga jual juga.</p>
+<blockquote>
+<p>Laku setiap hari belum berarti untung setiap hari.</p>
+</blockquote>
+<h2>Langkah 4: Masukkan potongan komisi</h2>
+<p>Komisi pasar digital biasanya dihitung dari harga jual. Kita pakai komisi 8 persen sebagai contoh.</p>
+<p>Dengan harga Rp26.000, potongannya Rp2.080. Anda menerima Rp23.920. Setelah dikurangi modal Rp20.000, untungnya tinggal Rp3.920, atau sekitar 15 persen dari harga jual.</p>
+<h3>Kesalahan yang sering terjadi</h3>
+<p>Banyak orang menambahkan 8 persen ke modal agar komisinya &quot;tertutup&quot;. Hasilnya Rp20.000 x 1,08 = Rp21.600. Mari diperiksa: 8 persen dari Rp21.600 adalah Rp1.728, jadi yang diterima Rp19.872. Masih kurang Rp128 dari modal.</p>
+<p>Sebabnya sama seperti tadi. Komisi diambil dari harga jual yang lebih besar, sedangkan tambahannya dihitung dari modal.</p>
+<h3>Rumus yang bisa dipakai</h3>
+<p><strong>Harga jual = modal : (1 - komisi - untung yang diinginkan)</strong></p>
+<p>Misalnya Anda ingin untung 20 persen dari harga jual, dengan komisi 8 persen:</p>
+<ul>
+<li>1 - 0,08 - 0,20 = 0,72</li>
+<li>Rp20.000 : 0,72 = sekitar Rp27.800</li>
+<li>Dibulatkan menjadi Rp28.000</li>
+</ul>
+<p>Sekarang periksa hasilnya. Komisi 8 persen dari Rp28.000 adalah Rp2.240. Uang yang diterima Rp25.760. Untungnya Rp5.760, atau sekitar 20,6 persen dari harga jual. Cocok dengan tujuan tadi.</p>
+<p>Selalu lakukan pemeriksaan mundur seperti ini. Kalkulator HP sudah cukup.</p>
+<h2>Langkah 5: Tentukan harga terendah Anda</h2>
+<p>Sebelum memberi diskon, Anda perlu tahu batas bawahnya. Untuk contoh ini, harga impas adalah Rp20.000 : 0,92 = sekitar Rp21.740. Di harga itu, komisi dan modal tertutup, tetapi untungnya nol.</p>
+<p>Lalu, apa akibat diskon 10 persen dari harga Rp28.000?</p>
+<ul>
+<li>Harga setelah diskon: Rp25.200</li>
+<li>Komisi 8 persen: Rp2.016</li>
+<li>Diterima: Rp23.184</li>
+<li>Untung: Rp3.184</li>
+</ul>
+<p>Harganya hanya turun 10 persen, tetapi untungnya turun dari Rp5.760 menjadi Rp3.184. Itu berkurang sekitar 45 persen. Untuk mendapat untung yang sama, jumlah botol yang terjual harus naik hampir dua kali lipat.</p>
+<p>Diskon tetap bisa berguna, misalnya untuk mengenalkan rasa baru. Tentukan saja jumlah dan batas harinya sejak awal.</p>
+<h2>Kalau harganya ternyata terlalu tinggi</h2>
+<p>Setelah dihitung, mungkin harga Anda lebih mahal daripada sambal lain di pasar. Jangan langsung memotong untung. Periksa dulu bagian lain:</p>
+<ul>
+<li><strong>Ukuran.</strong> Botol yang lebih kecil membuat harga lebih ringan bagi pembeli. Hitung ulang, karena biaya kemasannya per gram biasanya naik.</li>
+<li><strong>Jumlah sekali masak.</strong> Memasak 40 botol belum tentu butuh waktu dua kali lipat. Pastikan semuanya bisa terjual sebelum mutunya turun.</li>
+<li><strong>Belanja bahan.</strong> Bandingkan harga beberapa penjual, terutama untuk bahan yang bagiannya paling besar.</li>
+<li><strong>Susut.</strong> Cari tahu mengapa ada botol yang bocor atau cabai yang terbuang.</li>
+</ul>
+<p>Mungkin juga sambal Anda memang berbeda: cabainya lebih banyak atau dimasak lebih lama. Kalau begitu, jelaskan kelebihannya dengan jujur supaya pembeli mengerti harganya.</p>
+<p>Kalau setelah semua itu harganya tetap tidak masuk, produk tersebut mungkin belum layak dijual dalam bentuk sekarang. Lebih baik tahu dari kertas hitungan daripada setelah tabungan terpakai.</p>
+<h2>Titip jual butuh hitungan sendiri</h2>
+<p>Menitipkan sambal di warung berarti ada bagian untuk pemilik warung. Tanyakan apakah bagiannya berupa persentase atau rupiah per botol, dan siapa yang menanggung barang tidak laku.</p>
+<p>Dengan harga Rp28.000 dan bagian warung 20 persen, Anda menerima Rp22.400. Untungnya Rp2.400. Hitungan ini membantu Anda memutuskan apakah titipan itu layak, atau perlu harga khusus.</p>
+<h2>Kapan harus menghitung ulang?</h2>
+<p>Hitung ulang ketika harga bahan utama berubah cukup besar, kemasan diganti, atau tempat berjualan mengubah potongannya. Kalau cabai contoh kita naik sehingga biaya bahan bertambah Rp57.000, modal per botol naik Rp3.000. Pada harga lama, lebih dari separuh untung Anda hilang.</p>
+<h2>Potongan di Pasaree</h2>
+<p>Pasaree adalah pasar digital yang sedang kami siapkan dan belum dibuka. Pendapatannya direncanakan dari komisi penjualan, tetapi besarnya belum ditetapkan. Angka 8 persen di tulisan ini hanya contoh hitungan.</p>
+<p>Di mana pun Anda berjualan, kalau ada komisi murah untuk lapak baru, tetaplah menghitung harga dengan komisi normal. Dengan begitu, harga tidak perlu naik mendadak saat masa promonya habis.</p>
+<p>Untuk hari ini, ambil satu produk yang paling laku dan isi tabel pada Langkah 1. Kalau ada angka yang belum Anda ketahui, mulailah mencatatnya saat belanja berikutnya.</p>
+`},{judul:`Pasar tradisional masih penting, tetapi pedagangnya kesulitan`,ringkas:`Apa yang membuat pasar tetap dicari, apa yang memberatkan pedagangnya, dan apa yang bisa kita lakukan.`,kategori:`Wawasan`,tanggal:`2026-12-23`,urut:`3`,draf:!1,id:`mengapa-pasar-tradisional-masih-penting`,situs:`pasaree`,menit:4,html:`<p>Di pasar, Anda bisa membeli cabai seharga beberapa ribu rupiah saja. Bisa minta ayam dipotong kecil, bertanya mangga mana yang matang besok, atau berkata, &quot;Kurangnya besok ya, Bu.&quot;</p>
+<p>Kemudahan kecil seperti ini jarang ditulis dalam laporan. Padahal, inilah yang membuat banyak keluarga terus datang ke pasar walaupun toko modern makin dekat.</p>
+<h2>Siapa saja yang hidup dari pasar?</h2>
+<p>Kios yang Anda datangi hanya ujung dari pekerjaan banyak orang.</p>
+<p>Di belakang satu pedagang ada orang lain yang ikut bekerja: petani, pengangkut, buruh panggul, pembuat tahu dan tempe, sampai penjual kopi. Kalau pasar sepi, mereka ikut merasakannya.</p>
+<h2>Yang diberikan pasar kepada pembelinya</h2>
+<p><strong>Membeli sesuai uang yang ada.</strong> Pembeli bisa menyebut jumlah uang, lalu pedagang menimbang barangnya. Ini membantu keluarga yang penghasilannya harian.</p>
+<p><strong>Melihat dan memilih sendiri.</strong> Ikan bisa diperiksa matanya, sayur bisa dibolak-balik. Pembeli juga bisa memilih tomat yang agak lunak untuk sambal hari itu.</p>
+<p><strong>Bertanya kepada orang yang tahu barangnya.</strong> Pedagang langganan sering tahu bahan mana yang baru datang dan mana yang sebaiknya segera dimasak.</p>
+<p><strong>Tempat menjual bagi usaha kecil.</strong> Pembuat jajanan atau petani dengan panen sedikit bisa menitipkan barangnya. Masuk ke toko besar biasanya membutuhkan jumlah yang lebih banyak dan syarat yang lebih rumit.</p>
+<blockquote>
+<p>Pasar bertahan karena ada orang yang mengenal barangnya sekaligus mengenal pembelinya.</p>
+</blockquote>
+<h2>Mengapa pedagangnya kesulitan?</h2>
+<p>Penjelasan yang paling sering terdengar adalah &quot;karena ada supermarket&quot; atau &quot;karena orang belanja lewat HP&quot;. Keduanya berpengaruh, tetapi ceritanya lebih panjang.</p>
+<h3>Kondisi pasarnya sendiri</h3>
+<p>Lorong yang becek, lampu yang redup, sampah yang terlambat diangkut, dan tempat parkir yang semrawut membuat orang berpikir dua kali untuk kembali. Pedagang jarang bisa memperbaikinya sendiri. Ia bisa merapikan kiosnya, tetapi tidak bisa mengganti atap atau saluran air pasar.</p>
+<p>Karena itu, menyuruh pedagang &quot;lebih kreatif&quot; saja belum cukup. Kenyamanan pasar juga bergantung pada pengelolanya.</p>
+<h3>Barang yang cepat rusak</h3>
+<p>Pedagang sayur dan ikan berpacu dengan waktu. Barang yang tidak terjual hari ini akan turun harganya besok, atau dibuang.</p>
+<p>Misalnya, seorang pedagang membeli 20 kg tomat dengan harga Rp8.000 per kg. Modalnya Rp160.000. Ia menjualnya Rp11.000 per kg. Kalau semuanya laku, ia mendapat selisih Rp60.000. Kalau 4 kg rusak, uang masuknya Rp176.000 dan selisihnya tinggal Rp16.000. Itu pun belum dipotong ongkos angkut dan sewa tempat. Semua angka ini angka contoh.</p>
+<p>Dari hitungan ini terlihat mengapa pedagang kadang bersikeras pada harga siang hari, lalu melepas murah menjelang tutup.</p>
+<h3>Modal yang berputar harian</h3>
+<p>Uang hasil jualan hari ini sering langsung dipakai kulakan besok subuh. Satu hari sakit atau hujan deras bisa mengganggu belanja hari berikutnya. Utang pelanggan juga ikut mengurangi uang yang bisa diputar.</p>
+<h3>Pembeli yang tidak lagi lewat</h3>
+<p>Kios pasar mengandalkan orang yang datang. Ketika pelanggan lama pindah rumah atau mulai belanja dari HP, pedagang jarang punya cara untuk menghubunginya. Ia tahu wajah dan kebiasaannya, tetapi tidak punya nomornya.</p>
+<p>Membuka toko daring juga ada bebannya. Harga harus diperbarui, pesan harus dijawab, dan barang harus dikemas, sementara pembeli di depan kios menunggu dilayani. Pedagang yang belum masuk ke dunia daring sering kali kekurangan waktu dan tenaga, jadi jangan buru-buru menyebutnya tidak mau belajar.</p>
+<h2>Pasar juga punya pekerjaan rumah</h2>
+<p>Membela pasar tidak berarti menutup mata terhadap keluhan pembeli. Timbangan yang meragukan, harga yang berbeda untuk orang baru, dan kebersihan yang kurang terjaga memang membuat orang enggan kembali.</p>
+<p>Beberapa hal bisa dimulai pedagang tanpa menunggu bangunan baru:</p>
+<ul>
+<li>Tulis harga barang utama di papan kecil. Pembeli yang malu bertanya jadi berani mendekat.</li>
+<li>Letakkan timbangan di tempat yang angkanya terlihat pembeli.</li>
+<li>Pisahkan barang segar dan barang yang harus segera dimasak, lalu beri harga berbeda dengan keterangan jujur.</li>
+<li>Simpan nomor pelanggan yang bersedia dihubungi, dan kabari saat barang pesanannya datang.</li>
+<li>Bergantian dengan kios sebelah untuk mengantar pesanan di jalur yang sama.</li>
+</ul>
+<p>Mulailah dari satu kebiasaan dulu. Papan harga yang diperbarui setiap pagi lebih berguna daripada lima rencana yang berhenti di hari ketiga.</p>
+<h2>Apa yang bisa dilakukan pembeli?</h2>
+<p>Anda tidak perlu memindahkan semua belanjaan ke pasar. Pilih beberapa barang yang memang unggul di sana, misalnya sayur, ikan, bumbu, atau jajanan. Datang lebih pagi kalau ingin banyak pilihan.</p>
+<p>Bawa uang pas dan tas sendiri. Tawar dengan wajar. Kalau sebuah kios melayani dengan jujur, beri tahu tetangga. Bagi pedagang kecil, cerita dari mulut ke mulut masih menjadi promosi yang paling murah.</p>
+<p>Kalau ada masalah pada lorong, sampah, atau penerangan, sampaikan kepada pengelola pasar. Pedagang sering sudah mengeluhkannya. Suara pembeli bisa menambah bobotnya.</p>
+<h2>Tempat Pasaree dalam cerita ini</h2>
+<p>Pasaree sedang kami siapkan sebagai pasar digital, termasuk untuk pedagang pasar tradisional. Tujuannya memberi etalase tambahan agar mereka bisa dijangkau pembeli di luar pasar.</p>
+<p>Ada batas yang perlu kami sampaikan. Tahap awalnya diutamakan untuk produsen lokal. Alur khusus untuk kios pasar belum dirancang dan belum dijadwalkan. Etalase digital juga tidak akan memperbaiki atap bocor atau lorong yang tergenang. Pekerjaan itu tetap membutuhkan pengelola pasar dan pemerintah.</p>
+`},{judul:`Foto bagus, isi harus sama: memotret produk memakai HP`,ringkas:`Panduan memotret dan menulis keterangan produk supaya pembeli tahu persis apa yang akan diterimanya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`4`,draf:!1,id:`foto-dan-keterangan-produk-yang-jujur`,situs:`pasaree`,menit:5,html:`<p>Di foto, toplesnya penuh sampai ke tutup. Saat paket dibuka, isinya hanya tiga perempat. Keripiknya mungkin tetap enak, tetapi kalimat pertama yang keluar dari mulut pembeli adalah, &quot;Kok beda?&quot;</p>
+<p>Foto produk punya dua tugas: menarik perhatian dan memberi tahu. Tugas kedua sering terlupa. Padahal, pembeli dari jauh tidak bisa memegang, mencium, atau mencicipi barang Anda. Ia hanya punya gambar dan tulisan.</p>
+<p>Anda bisa mengerjakannya dengan HP yang ada, selembar karton putih, dan waktu sekitar satu jam.</p>
+<h2>Sebelum memotret: siapkan barang yang sebenarnya</h2>
+<p>Ambil produk dari kelompok yang memang akan dijual. Jangan membuat satu porsi istimewa khusus untuk foto. Kalau isi sehari-hari 150 gram, yang difoto juga 150 gram.</p>
+<p>Lap kemasan dari minyak dan debu. Luruskan labelnya. Merapikan seperti ini tidak menipu, karena pembeli juga berhak menerima kemasan yang bersih.</p>
+<p>Bersihkan juga lensa HP dengan kain lembut. Sidik jari di lensa sering menjadi penyebab foto terlihat berkabut.</p>
+<h2>Memotret dalam enam langkah</h2>
+<ol>
+<li><strong>Cari cahaya dari samping.</strong> Taruh meja di dekat jendela pada pagi atau sore hari. Hindari matahari yang langsung mengenai produk karena bayangannya keras.</li>
+<li><strong>Matikan lampu ruangan.</strong> Cahaya lampu yang kuning bercampur dengan cahaya jendela bisa membuat warna produk berubah.</li>
+<li><strong>Pakai latar polos.</strong> Karton putih, kain polos, atau meja kayu yang bersih sudah cukup. Singkirkan benda yang tidak ikut dijual.</li>
+<li><strong>Pasang pemantul.</strong> Berdirikan karton putih di sisi yang gelap, berhadapan dengan jendela. Bayangannya akan lebih lembut.</li>
+<li><strong>Dekatkan HP, jangan diperbesar di layar.</strong> Memperbesar secara digital biasanya membuat gambar pecah. Ketuk produk di layar agar kamera fokus ke sana.</li>
+<li><strong>Ambil beberapa foto, lalu periksa di layar penuh.</strong> Hapus yang goyang atau buram.</li>
+</ol>
+<p>Jangan memakai lampu kilat dari jarak dekat pada kemasan plastik. Pantulannya bisa menutupi label dan isi.</p>
+<h2>Lima foto yang menjawab pertanyaan pembeli</h2>
+<table>
+<thead>
+<tr>
+<th>Foto</th>
+<th>Pertanyaan yang dijawab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kemasan dari depan</td>
+<td>Produk apa ini?</td>
+</tr>
+<tr>
+<td>Isi yang dikeluarkan</td>
+<td>Bentuk aslinya seperti apa?</td>
+</tr>
+<tr>
+<td>Produk di tangan atau di samping sendok</td>
+<td>Seberapa besar?</td>
+</tr>
+<tr>
+<td>Label belakang</td>
+<td>Bahannya apa, sampai kapan tahannya?</td>
+</tr>
+<tr>
+<td>Semua isi paket</td>
+<td>Saya menerima apa saja?</td>
+</tr>
+</tbody></table>
+<p>Foto ukuran sangat berguna untuk makanan. Toples kecil yang dipotret dari dekat bisa terlihat seperti toples besar. Benda pembanding yang dikenal semua orang akan mencegah salah paham.</p>
+<p>Untuk label belakang, pastikan tulisannya terbaca di layar HP. Kalau tidak terbaca, tulis ulang isinya di keterangan produk.</p>
+<h2>Boleh diedit sampai mana?</h2>
+<p>Edit boleh dilakukan untuk membuat foto lebih mirip aslinya. Foto yang terlalu gelap boleh diterangkan. Pinggiran yang berantakan boleh dipotong. Kalau putih terlihat kebiruan, warnanya boleh diperbaiki.</p>
+<p>Berhentilah ketika hasil edit mulai mengubah barangnya. Contohnya memerahkan sambal, menghapus bagian yang gosong, atau menambah isi. Cara memeriksanya mudah: letakkan produk di samping layar HP. Kalau orang lain bisa menunjukkan bedanya, kembalikan sebagian editannya.</p>
+<p>Hindari juga mengambil foto toko lain atau gambar dari internet. Selain bisa melanggar hak pemiliknya, foto itu menunjukkan barang yang tidak Anda jual. Gambar buatan kecerdasan buatan membawa masalah serupa kalau dipakai untuk mewakili isi paket.</p>
+<p>Kalau Anda menambahkan hiasan seperti nasi hangat atau daun jeruk, tulis bahwa itu hanya saran penyajian dan tidak termasuk dalam paket.</p>
+<blockquote>
+<p>Foto yang jujur mungkin mengurangi satu pembeli hari ini, tetapi menghemat sepuluh penjelasan besok.</p>
+</blockquote>
+<h2>Menulis keterangan: jawab dulu, puji belakangan</h2>
+<p>Banyak keterangan produk dimulai dengan &quot;enak, renyah, dijamin ketagihan&quot;. Pembeli belum tahu berapa beratnya.</p>
+<p>Bandingkan dua contoh ini.</p>
+<p><strong>Sebelum:</strong> &quot;Keripik pisang super enak, renyah, tanpa bahan aneh-aneh, wajib coba!&quot;</p>
+<p><strong>Sesudah:</strong> &quot;Keripik pisang kepok manis, 200 gram. Diiris tipis dan digoreng, lalu dilapisi gula. Bahan: pisang, minyak kelapa sawit, gula, garam. Digoreng setiap Selasa dan Jumat. Simpan dalam wadah tertutup setelah dibuka. Sebagian keping bisa patah selama pengiriman.&quot;</p>
+<p>Tulisan kedua tidak memakai pujian apa pun, tetapi pembeli sudah bisa membayangkan barangnya. Ia juga sudah tahu soal keping yang patah sebelum membayar.</p>
+<h3>Susunan yang bisa Anda tiru</h3>
+<ul>
+<li>Nama produk, rasa, dan berat bersih</li>
+<li>Bahan lengkap, terutama yang sering menimbulkan alergi seperti kacang, telur, susu, udang, atau gandum</li>
+<li>Tingkat pedas dengan ukuran yang jelas, misalnya &quot;10 cabai rawit per botol&quot;</li>
+<li>Tanggal produksi atau perkiraan masa simpan, sesuai label</li>
+<li>Cara menyimpan sebelum dan sesudah dibuka</li>
+<li>Hal yang mungkin berbeda dari foto</li>
+<li>Jadwal kirim</li>
+</ul>
+<p>Kalau dapur Anda juga mengolah kacang atau udang untuk produk lain, sebutkan. Bagi orang yang alergi, informasi ini penting walaupun bahannya tidak ada dalam resep.</p>
+<h2>Kata yang perlu diperiksa sebelum dipakai</h2>
+<p><strong>&quot;Tanpa pengawet.&quot;</strong> Pakai hanya kalau Anda sudah memeriksa semua bahan, termasuk saus, kecap, atau bumbu jadi yang dibeli.</p>
+<p><strong>&quot;Asli&quot; dan &quot;murni.&quot;</strong> Jelaskan apanya. &quot;Gula aren tanpa campuran gula pasir&quot; lebih jelas daripada &quot;gula aren asli&quot;.</p>
+<p><strong>&quot;Sehat&quot; atau &quot;menurunkan&quot; sesuatu.</strong> Jangan menulis janji kesehatan. Klaim seperti ini diatur, dan pembeli bisa mengira makanan Anda pengganti pengobatan.</p>
+<p><strong>&quot;Terlaris.&quot;</strong> Kalau tidak ada catatannya, ganti dengan fakta, misalnya &quot;rasa yang paling sering dipesan di toko kami bulan ini&quot;. Tulis hanya kalau memang benar.</p>
+<p><strong>&quot;Halal&quot; dan nomor izin.</strong> Cantumkan sesuai sertifikat atau izin yang benar-benar Anda miliki.</p>
+<h2>Ulangi setiap ada perubahan</h2>
+<p>Foto yang tadinya jujur bisa menjadi menyesatkan kalau barangnya berubah. Misalnya, Anda mengganti toples bulat dengan kemasan plastik, atau berat bersihnya turun dari 200 gram menjadi 180 gram.</p>
+<p>Perbarui foto dan tulisannya pada hari yang sama. Sebutkan perubahan beratnya dengan jelas, terutama kepada pelanggan lama yang biasanya langsung memesan tanpa membaca lagi.</p>
+<p>Kalau ada pembeli yang mengeluh &quot;beda dengan foto&quot;, minta ia mengirim gambarnya. Bandingkan dengan foto Anda. Kalau memang berbeda, perbaiki etalasenya sebelum menerima pesanan berikutnya.</p>
+<h2>Pemeriksaan sebelum tayang di Pasaree</h2>
+<p>Pasaree, pasar digital yang sedang kami siapkan, dirancang agar lapak dan produk diperiksa sebelum tampil. Tujuannya menjaga supaya foto, keterangan, dan barangnya sesuai. Layanannya belum dibuka, jadi belum ada yang perlu Anda daftarkan sekarang.</p>
+<p>Pemeriksaan paling sederhana bisa Anda lakukan hari ini. Tunjukkan foto dan keterangan produk kepada seseorang yang belum pernah membelinya. Minta ia menebak ukuran, rasa, dan isi paketnya. Setelah itu, perlihatkan barangnya. Setiap tebakan yang meleset adalah bagian yang perlu Anda perbaiki.</p>
+`},{judul:`Izin dan label pangan rumahan: NIB, SPP-IRT, dan halal`,ringkas:`Tanya jawab untuk pemula: izin mana yang diperlukan, urutannya, isi label, dan tempat bertanya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`5`,draf:!1,id:`izin-dan-label-pangan-rumahan`,situs:`pasaree`,menit:5,html:`<p>&quot;Saya cuma bikin keripik di dapur. Memangnya perlu izin?&quot; Pertanyaan ini wajar. Istilahnya banyak, singkatannya mirip, dan cerita dari teman sering berbeda-beda.</p>
+<p>Tulisan ini hanya gambaran umum untuk membantu Anda menyiapkan pertanyaan, dan tidak menggantikan naskah aturannya. Aturan bisa berubah, dan perinciannya bergantung pada produk Anda. Sebelum mengeluarkan uang untuk mencetak label, periksa dulu ke dinas kesehatan kabupaten atau kota, BPOM, dan BPJPH.</p>
+<h2>Apa beda NIB, SPP-IRT, izin BPOM, dan halal?</h2>
+<table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Gunanya</th>
+<th>Tempat mengurus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NIB</td>
+<td>Identitas usaha</td>
+<td>OSS</td>
+</tr>
+<tr>
+<td>SPP-IRT</td>
+<td>Izin pangan olahan rumahan tertentu</td>
+<td>OSS dan dinas kesehatan</td>
+</tr>
+<tr>
+<td>Izin edar BPOM</td>
+<td>Pangan olahan di luar cakupan SPP-IRT</td>
+<td>BPOM</td>
+</tr>
+<tr>
+<td>Sertifikat halal</td>
+<td>Keterangan kehalalan produk</td>
+<td>BPJPH</td>
+</tr>
+</tbody></table>
+<p>NIB adalah Nomor Induk Berusaha. OSS adalah sistem perizinan usaha milik pemerintah. SPP-IRT merupakan sertifikat untuk pangan produksi industri rumah tangga, yang di pasar sering disebut &quot;PIRT&quot;.</p>
+<p>Satu dokumen tidak menggantikan yang lain. Punya NIB belum berarti produk Anda sudah memiliki SPP-IRT, dan nomor PIRT tidak membuktikan produk itu halal.</p>
+<h2>Apakah semua makanan rumahan perlu SPP-IRT?</h2>
+<p>Belum tentu. SPP-IRT ditujukan untuk pangan olahan dalam kemasan yang dibuat di rumah. Makanan yang langsung disantap atau hanya tahan beberapa hari umumnya diperlakukan berbeda. Tanyakan batas umur simpan yang berlaku kepada dinas kesehatan.</p>
+<p>Tidak memerlukan SPP-IRT tidak berarti bebas dari syarat kebersihan. Katering atau warung makan bisa punya ketentuan lain. Tanyakan ke dinas kesehatan setempat.</p>
+<p>Ada juga pangan yang tidak bisa memakai jalur SPP-IRT, misalnya produk yang harus disimpan beku atau yang risikonya lebih tinggi. Untuk produk seperti ini, tanyakan jalur izin edar BPOM.</p>
+<p>Contoh pertanyaan yang jelas saat berkonsultasi: &quot;Saya membuat sambal bawang dalam botol kaca 150 gram, disimpan di suhu ruang, tahan sekian minggu. Bisa memakai SPP-IRT?&quot; Sebutkan bahan, kemasan, cara simpan, dan umur simpannya. Kalau salah satunya berbeda, jawabannya juga bisa berbeda.</p>
+<h2>Bagaimana urutan mengurusnya?</h2>
+<p>Secara umum, alurnya seperti ini:</p>
+<ol>
+<li>Siapkan data diri, alamat produksi, dan daftar produk.</li>
+<li>Daftarkan usaha di OSS untuk mendapatkan NIB. Pilih bidang usaha yang sesuai dengan yang Anda buat.</li>
+<li>Dari OSS, ajukan SPP-IRT untuk setiap jenis produk yang memerlukannya.</li>
+<li>Isi data produk dan unggah rancangan label serta pernyataan yang diminta.</li>
+<li>Setelah terbit, penuhi komitmennya.</li>
+</ol>
+<p>Bagian terakhir sering terlewat. Komitmennya meliputi mengikuti penyuluhan keamanan pangan, menjaga kebersihan dan cara produksi yang baik, serta memenuhi ketentuan label. Sertifikat bisa bermasalah kalau komitmen ini diabaikan. Tanyakan tenggatnya kepada dinas kesehatan sejak awal, lalu tandai di kalender.</p>
+<p>Sertifikat ini punya masa berlaku. Catat tanggal habisnya, lalu urus perpanjangannya jauh-jauh hari.</p>
+<blockquote>
+<p>Izin menjelaskan bahwa Anda bertanggung jawab, dan label menjelaskan kepada pembeli apa yang mereka makan.</p>
+</blockquote>
+<h2>Apa saja yang ditulis di label?</h2>
+<p>Untuk pangan rumahan dalam kemasan, keterangan yang umumnya diminta antara lain:</p>
+<ul>
+<li>Nama produk yang menggambarkan isinya</li>
+<li>Daftar bahan</li>
+<li>Berat bersih atau isi bersih</li>
+<li>Nama dan alamat produsen</li>
+<li>Tanggal dan kode produksi</li>
+<li>Keterangan kedaluwarsa</li>
+<li>Nomor P-IRT</li>
+<li>Keterangan halal bagi yang dipersyaratkan</li>
+<li>Asal-usul bahan pangan tertentu, bila berlaku</li>
+</ul>
+<p>Pakailah bahasa Indonesia yang mudah dibaca. Kami juga menyarankan menulis bahan yang sering menimbulkan alergi dengan jelas, begitu pula cara penyimpanannya.</p>
+<p>Berikut contoh isi label. Semua datanya rekaan, dan nomor izinnya sengaja kami kosongkan.</p>
+<ul>
+<li><strong>Keripik Singkong Balado</strong></li>
+<li>Bahan: singkong, minyak kelapa sawit, cabai, gula, garam, bawang putih</li>
+<li>Berat bersih: 150 gram</li>
+<li>Diproduksi oleh: (nama usaha), (alamat)</li>
+<li>P-IRT: (nomor sesuai sertifikat)</li>
+<li>Kode produksi: 231226-A</li>
+<li>Baik digunakan sebelum: (tanggal sesuai umur simpan)</li>
+<li>Simpan di tempat kering dan tertutup rapat</li>
+</ul>
+<p>Kode produksi tidak perlu rumit. Pada contoh ini, enam angka pertama adalah tanggal pembuatan dan huruf A menunjukkan penggorengan pertama. Kalau suatu hari ada keluhan, Anda bisa mengetahui bungkus lain yang dibuat bersamaan.</p>
+<h2>Bagaimana menentukan tanggal kedaluwarsa?</h2>
+<p>Jangan menyalin tanggal dari produk serupa. Resep, kadar air, kemasan, dan kebersihan dapur Anda belum tentu sama. Makanan yang masih terlihat dan berbau biasa juga belum tentu aman.</p>
+<p>Mintalah arahan dinas kesehatan, balai POM, atau laboratorium pangan di perguruan tinggi. Ini terutama penting untuk sambal, saus, atau makanan basah dalam wadah tertutup rapat.</p>
+<h2>Kapan usaha kecil wajib bersertifikat halal?</h2>
+<p>Kewajiban ini berlaku bertahap, dan jadwal untuk usaha mikro dan kecil pernah diubah. Karena itu, tanggal yang beredar di grup pesan atau di artikel lama bisa sudah tidak berlaku.</p>
+<p>Kami sengaja tidak menulis tanggalnya di sini, karena belum memeriksanya langsung di naskah aturan. Tanyakan jadwal terbaru kepada BPJPH dengan menyebut skala usaha dan jenis produk Anda.</p>
+<p>Berapa pun sisa waktunya, persiapannya sama. Rapikan daftar bahan, simpan kemasan atau nota pemasok, dan catat merek yang dipakai. Kalau Anda memasok ke perusahaan atau toko besar, mereka mungkin meminta sertifikat lebih awal.</p>
+<h3>Apa itu pernyataan pelaku usaha?</h3>
+<p>Jalur ini sering disebut <em>self declare</em>. Pelaku usaha mikro dan kecil yang memenuhi syarat menyatakan kehalalan produknya, lalu pernyataan itu diperiksa bersama pendamping. Umumnya untuk produk dengan bahan yang sudah pasti halal dan proses sederhana. Produk lain memakai jalur reguler. Tanyakan kepada BPJPH apakah kuota pembiayaan gratis sedang tersedia.</p>
+<h3>Kalau produknya memakai bahan tidak halal?</h3>
+<p>Produk dari bahan yang diharamkan dikecualikan dari kewajiban sertifikat halal, tetapi wajib diberi keterangan tidak halal. Bentuk dan letak keterangannya diatur, jadi mintalah ketentuan terbaru sebelum mencetak kemasan.</p>
+<h2>Kesalahan yang bisa dihindari</h2>
+<ul>
+<li><strong>Mencetak ribuan label dulu.</strong> Cetak sedikit sampai rancangan dan izinnya jelas.</li>
+<li><strong>Memakai nomor izin milik teman.</strong> Nomor itu melekat pada usaha dan produk pemiliknya.</li>
+<li><strong>Mengganti resep tanpa memperbarui label.</strong> Mengganti minyak atau menambah kacang tetap mengubah daftar bahan.</li>
+<li><strong>Menulis janji menyembuhkan.</strong> Klaim kesehatan punya aturan sendiri.</li>
+<li><strong>Memercayai jasa yang menjanjikan semuanya beres tanpa memeriksa produk.</strong> Tanyakan rincian biaya dan pastikan akun OSS tetap Anda kuasai.</li>
+</ul>
+<h2>Hubungannya dengan Pasaree</h2>
+<p>Pasaree sedang kami siapkan sebagai pasar digital untuk penjual kecil. Lapak dan produk dirancang untuk diperiksa sebelum tayang, termasuk demi menjaga keamanan pangan. Pemeriksaan itu tidak menggantikan izin dari pemerintah.</p>
+<p>Kalau ingin memulai minggu ini, tulis satu halaman berisi bahan, cara membuat, kemasan, dan umur simpan satu produk. Bawa catatan itu ke dinas kesehatan. Percakapannya akan jauh lebih mudah.</p>
+<h2>Tempat memeriksa ketentuan terbaru</h2>
+<p>Kami belum mencocokkan tulisan ini dengan naskah peraturannya satu per satu. Untuk keputusan yang menyangkut izin, pakailah sumber resmi berikut:</p>
+<ul>
+<li><strong>Dinas kesehatan</strong> kabupaten atau kota, untuk SPP-IRT dan penyuluhan keamanan pangan</li>
+<li><strong>OSS</strong>, sistem perizinan usaha pemerintah, untuk NIB</li>
+<li><strong>BPOM</strong>, untuk izin edar dan aturan label</li>
+<li><strong>BPJPH</strong>, untuk sertifikat halal</li>
+</ul>
+`},{judul:`Mengemas makanan agar sampai utuh dan tetap aman`,ringkas:`Sembilan kesalahan umum saat mengirim keripik, sambal, dan makanan basah, beserta cara memperbaikinya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`6`,draf:!1,id:`mengemas-dan-mengirim-makanan`,situs:`pasaree`,menit:6,html:`<p>Keripik berangkat dalam keadaan renyah, lalu tiba sebagai remah. Sambal berangkat tertutup rapat, lalu minyaknya sampai lebih dulu ke label alamat.</p>
+<p>Kerusakan seperti ini memang mengesalkan, tetapi masih terlihat. Yang lebih perlu diwaspadai adalah makanan yang tampak baik, padahal terlalu lama berada di suhu hangat. Karena itu, urusan mengirim makanan punya dua bagian: menjaga bentuknya dan menjaga keamanannya.</p>
+<p>Berikut sembilan kesalahan yang sering terjadi dan cara memperbaikinya.</p>
+<h2>1. Menganggap semua makanan bisa dikirim jauh</h2>
+<p>Mulailah dengan mengelompokkan produk.</p>
+<table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Contoh</th>
+<th>Pengiriman</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kering</td>
+<td>Keripik, kue kering</td>
+<td>Lebih mudah untuk jarak jauh</td>
+</tr>
+<tr>
+<td>Botolan</td>
+<td>Sambal, saus</td>
+<td>Ikuti cara simpan yang sudah diuji</td>
+</tr>
+<tr>
+<td>Basah atau matang</td>
+<td>Lauk, kue basah</td>
+<td>Jarak dekat, segera dimakan</td>
+</tr>
+<tr>
+<td>Dingin atau beku</td>
+<td>Olahan daging, ikan</td>
+<td>Butuh pendingin selama perjalanan</td>
+</tr>
+</tbody></table>
+<p>Botol yang tertutup rapat tidak otomatis membuat isinya tahan di suhu ruang. Hal ini berlaku juga untuk makanan yang divakum. Daya tahannya bergantung pada resep, proses, dan penyimpanan. Kalau produk Anda belum pernah diperiksa, mintalah arahan dinas kesehatan atau ahli pangan sebelum menerima pesanan luar kota.</p>
+<h2>2. Membiarkan makanan matang terlalu lama di suhu ruang</h2>
+<p>Pedoman keamanan pangan umumnya menyebut suhu 5 sampai 60 derajat Celsius sebagai rentang berbahaya, karena bakteri mudah berkembang di sana. Makanan dingin perlu tetap dingin, dan makanan panas perlu tetap panas.</p>
+<p>Anjuran yang umum dipakai adalah tidak membiarkan pangan matang di suhu ruang lebih dari 2 jam. Kalau Anda menemukan batas yang berbeda, ikuti yang lebih ketat, dan tanyakan kepada dinas kesehatan setempat untuk produk Anda.</p>
+<p>Hitung waktunya sejak makanan selesai dimasak dan mulai turun suhunya. Misalnya, lauk menunggu dikemas selama 40 menit, menunggu kurir 30 menit, lalu diantar 45 menit. Jumlahnya sudah 1 jam 55 menit saat tiba di pintu, dan belum tentu langsung dimakan.</p>
+<p>Supaya lebih aman, atur jam memasak mengikuti jam kurir, batasi jarak kirim, dan minta pembeli segera memakan atau menyimpannya.</p>
+<h2>3. Menutup makanan saat masih beruap</h2>
+<p>Uap yang terjebak berubah menjadi titik air. Gorengan menjadi lembek dan label mudah lepas.</p>
+<p>Untuk makanan kering seperti keripik, tunggu sampai benar-benar dingin di wadah bersih yang terlindung dari debu dan serangga. Setelah itu, segera tutup rapat supaya tidak menyerap kelembapan.</p>
+<p>Untuk lauk matang, jangan memakai cara yang sama dengan membiarkannya berjam-jam di meja. Antar selagi panas, atau dinginkan dengan cepat dalam wadah dangkal dan masukkan ke kulkas. Lauk yang sudah dingin harus tetap dingin selama dikirim.</p>
+<h2>4. Memakai kemasan yang tidak dibuat untuk makanan</h2>
+<p>Pilih wadah yang memang ditujukan untuk makanan dan cocok dengan isinya: panas, berminyak, atau asam. Jangan memakai kembali wadah bekas bahan kimia. Kertas koran juga tidak untuk bersentuhan langsung dengan makanan.</p>
+<p>Kalau ragu, tanyakan keterangan bahan kepada penjual kemasan. Harga yang sedikit lebih murah tidak sepadan kalau tutupnya meleleh terkena sambal panas.</p>
+<h2>5. Membiarkan isi bergerak di dalam kardus</h2>
+<p>Coba goyangkan paket yang sudah ditutup. Kalau terdengar bunyi benturan, isinya masih bergerak.</p>
+<p>Pakai kardus yang ukurannya pas. Isi celah dengan kertas bersih atau bahan pelindung lain di luar kemasan makanan. Untuk dua botol kaca, beri sekat supaya tidak saling berbenturan.</p>
+<p>Keripik butuh ruang udara di dalam kemasannya agar tidak tertekan. Jangan menaruh botol di atasnya, walaupun berada dalam satu kardus.</p>
+<h2>6. Hanya mengandalkan tutup botol</h2>
+<p>Tutup yang rapat di meja bisa mengendur karena getaran. Lakukan lapisan perlindungan berikut:</p>
+<ol>
+<li>Lap mulut botol sampai bersih sebelum ditutup.</li>
+<li>Pasang segel yang sesuai.</li>
+<li>Balikkan botol di atas tisu selama beberapa menit untuk mencari kebocoran.</li>
+<li>Masukkan setiap botol ke kantong terpisah yang tertutup.</li>
+<li>Letakkan tegak, lalu beri tanda posisi atas pada kardus.</li>
+</ol>
+<p>Kantong terpisah tidak mencegah kebocoran, tetapi membatasi akibatnya. Satu botol yang gagal tidak ikut mengotori lima botol lain.</p>
+<h2>7. Memasukkan es batu lalu berharap cukup</h2>
+<p>Es batu mencair menjadi air yang merendam kemasan. Gel pendingin yang sudah dibekukan lebih rapi, dan wadah yang menahan panas membantu memperlambat perubahan suhu.</p>
+<p>Untuk makanan beku atau dingin:</p>
+<ul>
+<li>Dinginkan atau bekukan produk lebih dulu. Gel hanya menjaga suhu, tidak dirancang untuk mendinginkan makanan hangat.</li>
+<li>Kurangi ruang kosong di dalam kotak karena udara membuat dinginnya lebih cepat hilang.</li>
+<li>Pakai layanan yang sesuai dan kirim pada hari ketika penerima ada di rumah.</li>
+<li>Tulis &quot;Simpan dingin&quot; atau &quot;Simpan beku&quot; di bagian luar.</li>
+</ul>
+<p>Jumlah gel yang cukup bergantung pada wadah, cuaca, dan lama perjalanan. Uji dengan termometer. Kalau makanan yang seharusnya dingin tiba dalam keadaan hangat, jangan dimakan, walaupun baunya masih biasa.</p>
+<h2>8. Baru mencoba kemasan pada pesanan pertama</h2>
+<p>Lakukan percobaan sebelum berjualan. Buat satu paket seperti pesanan sungguhan, lalu:</p>
+<ul>
+<li>jatuhkan dari ketinggian sekitar pinggang ke lantai;</li>
+<li>letakkan miring dan terbalik selama satu malam;</li>
+<li>kirim ke rumah saudara di kota lain;</li>
+<li>minta penerima memotret paket sebelum dan sesudah dibuka.</li>
+</ul>
+<p>Gunakan produk kering atau pengganti untuk uji yang lama, supaya makanan tidak terbuang. Catat bagian mana yang rusak, ubah satu hal, lalu ulangi. Kalau Anda mengubah kardus, pelindung, dan botol sekaligus, Anda tidak akan tahu perubahan mana yang berhasil.</p>
+<blockquote>
+<p>Kemasan yang baik diuji oleh jalan yang buruk.</p>
+</blockquote>
+<h2>9. Tidak memberi tahu pembeli apa yang harus dilakukan</h2>
+<p>Paket makanan butuh petunjuk singkat. Selipkan kartu atau kirim pesan yang berisi tanggal pembuatan, cara menyimpan, batas waktu dimakan, dan nomor yang bisa dihubungi.</p>
+<p>Contohnya: &quot;Paket dikirim hari ini. Setelah tiba, segera masukkan ke kulkas. Kalau kemasan bocor atau sudah hangat, jangan dimakan. Foto dan kirimkan kepada kami.&quot;</p>
+<p>Pembeli yang tahu paketnya akan datang bisa menyiapkan tempat atau meminta tetangga menerimanya. Paket pun tidak menunggu seharian di teras.</p>
+<h2>Berapa ongkos kemasannya?</h2>
+<p>Kemasan yang kuat ikut mengubah harga. Misalnya, kardus Rp2.500, pelindung Rp1.000, kantong Rp500, dan lakban Rp500. Jumlahnya Rp4.500 per paket. Semua ini angka contoh.</p>
+<p>Bandingkan dengan kerugiannya. Kalau 5 dari 100 paket senilai Rp50.000 harus diganti, biayanya Rp250.000, atau Rp2.500 untuk setiap paket yang dikirim. Menambah pelindung Rp1.000 masuk akal kalau bisa mengurangi kerusakan menjadi 2 paket, sebab kerugiannya turun menjadi Rp1.000 per paket.</p>
+<p>Ongkos kirim ulang belum masuk dalam hitungan ini. Begitu pula waktu Anda menjawab keluhan.</p>
+<h2>Kalau paket tetap rusak</h2>
+<p>Tanggapi dengan tenang. Minta foto label, kardus, dan isinya. Sarankan pembeli tidak memakan produk yang bocor, segelnya terbuka, atau suhunya tidak terjaga. Setelah itu, tawarkan penggantian sesuai aturan yang sudah Anda tulis sebelumnya.</p>
+<p>Simpan catatan setiap kejadian: tanggal, tujuan, jenis kemasan, dan bagian yang rusak. Tiga keluhan dengan pola sama biasanya menunjukkan apa yang harus diperbaiki.</p>
+<h2>Pengiriman di Pasaree</h2>
+<p>Pasaree yang sedang kami siapkan dirancang memakai perjalanan antar milik Lumbung, divisi ChefGenie yang mengurus distribusi. Tahap awalnya diutamakan untuk produsen lokal di dalam jangkauan Lumbung. Layanan ini belum dibuka. Kemasan yang baik tetap menjadi tugas penting penjual, siapa pun yang mengantarnya.</p>
 `}],dt=e=>new Date(`${e}T00:00:00`).toLocaleDateString(`id-ID`,{day:`numeric`,month:`long`,year:`numeric`}),ft=e=>h[e.situs]??b,pt=ut.length>0;function mt({d:e,kecuali:t}){let n=t?ut.filter(e=>e!==t).slice(0,3):e===b?ut.slice(0,6):ut;return n.length?w.jsx(`section`,{className:`artikel-daftar`,id:t?void 0:`artikel`,"aria-labelledby":`j-artikel`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-artikel`,judul:t?`Baca juga`:e===b?`Cerita dan pengetahuan dari ekosistem`:`Artikel ${e.nama}`}),w.jsx(`ul`,{children:n.map(t=>w.jsxs(`li`,{style:{"--accent":ft(t).aksen},children:[w.jsxs(`p`,{className:`artikel-info`,children:[w.jsx(`b`,{children:t.kategori}),e===b&&t.situs!==`chefgenie`?`${ft(t).nama}, `:``,dt(t.tanggal)]}),w.jsx(`h3`,{children:t.judul}),w.jsx(`p`,{children:t.ringkas}),w.jsx(nt,{href:ft(t)===e?`./artikel/${t.id}/`:`${g(ft(t))}artikel/${t.id}/`,"aria-label":`Baca: ${t.judul}`,children:`Baca artikel`})]},t.situs+t.id))})]})}):null}var ht=new URL(`alur-lumbung-BYld3kNx.webp`,import.meta.url).href,gt=new URL(`alur-pasaree-7xvOv38d.webp`,import.meta.url).href,_t=new URL(`alur-pawonee-mcNc1tcA.webp`,import.meta.url).href,vt=new URL(`alur-pedaree-MxTGH7-5.webp`,import.meta.url).href,yt=new URL(`alur-titeny-BCtvvCBZ.webp`,import.meta.url).href,bt=new URL(`alur-titipo-BtzFmUeu.webp`,import.meta.url).href,xt=new URL(`daun-zaRriPNJ.webp`,import.meta.url).href,St=Object.assign({"../aset/alur-lumbung.webp":ht,"../aset/alur-pasaree.webp":gt,"../aset/alur-pawonee.webp":_t,"../aset/alur-pedaree.webp":vt,"../aset/alur-titeny.webp":yt,"../aset/alur-titipo.webp":bt});function Ct({aktif:e,judul:t}){return w.jsxs(`section`,{className:`perjalanan`,id:`perjalanan`,"aria-labelledby":`j-perjalanan`,children:[w.jsx(`img`,{className:`daun kiri`,src:xt,alt:``,loading:`lazy`}),w.jsx(`img`,{className:`daun kanan`,src:xt,alt:``,loading:`lazy`}),w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-perjalanan`,label:`Perjalanan Pangan ChefGenie`,judul:t}),w.jsx(`ol`,{className:`alur`,children:y.map(([t,n],r)=>w.jsxs(`li`,{className:t===e?`aktif`:void 0,children:[w.jsx(`img`,{src:St[`../aset/alur-${t}.webp`],alt:``,width:`456`,height:`318`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsxs(`h3`,{children:[w.jsx(`span`,{className:`nomor`,children:r+1}),t===e?h[t].nama:w.jsx(`a`,{href:g(h[t]),children:h[t].nama})]}),w.jsx(`p`,{children:n})]})]},t))}),w.jsxs(`p`,{className:`siklus`,children:[w.jsx(lt,{n:`daur`}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:`Siklus berkelanjutan:`}),` wawasan dari Titeny membantu keputusan produksi, distribusi, dan konsumsi berikutnya.`]})]}),w.jsx(`p`,{className:`catatan`,children:`Ini rancangan alur. Sambungan data dan transaksi antarlayanan masih kami siapkan.`})]})]})}var wt=Object.assign({"../aset/kartu-lumbung.webp":l,"../aset/kartu-pasaree.webp":u,"../aset/kartu-pawonee.webp":d,"../aset/kartu-pedaree.webp":f,"../aset/kartu-titeny.webp":p,"../aset/kartu-titipo.webp":m}),Tt=`pasaree`,Et=document.documentElement.dataset.artikel;c.createRoot(document.getElementById(`root`)).render(Et?w.jsx(function({d:e,id:t}){let n=ut.find(n=>n.id===t&&ft(n)===e),r=C.useRef(null),[i,a]=C.useState(null),[o,s]=C.useState(null);return C.useEffect(()=>{let e=()=>{let e=getSelection(),t=e.toString().replace(/\s+/g,` `).trim();if(e.isCollapsed||!r.current?.contains(e.anchorNode)||!r.current.contains(e.focusNode)||t.length<12||t.length>280)return a(null);let n=e.getRangeAt(0).getBoundingClientRect();a({teks:t,x:Math.min(Math.max(n.left+n.width/2,100),innerWidth-100)+scrollX,y:n.bottom+scrollY+12})};return document.addEventListener(`selectionchange`,e),()=>document.removeEventListener(`selectionchange`,e)},[]),w.jsxs(w.Fragment,{children:[w.jsx(at,{d:e,artikel:n,ajakan:[`#ajakan`,e===b?`Ikut Membangun`:`Beri Masukan`],menu:[[`#artikel`,`Artikel`],[`#perjalanan`,`Ekosistem`]]}),w.jsxs(`main`,{style:{"--accent":e.aksen},children:[w.jsxs(`article`,{className:`artikel`,children:[w.jsxs(`header`,{children:[w.jsx(rt,{ikon:e===b?`hemat`:n.situs,children:n.kategori}),w.jsx(`h1`,{children:n.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:n.ringkas}),w.jsxs(`div`,{className:`artikel-alat`,children:[w.jsxs(`p`,{children:[dt(n.tanggal),`, `,n.menit,` menit baca`]}),w.jsx(k,{d:e,artikel:n,kelas:`tombol kedua`,children:`Bagikan artikel`})]})]}),w.jsx(`div`,{className:`prosa`,ref:r,dangerouslySetInnerHTML:{__html:n.html}}),w.jsx(`p`,{className:`petunjuk`,children:`Sorot satu kalimat untuk membagikannya sebagai gambar.`}),ut.length>1||w.jsxs(nt,{href:`#awal`,children:[`Kembali ke `,e.nama]})]}),w.jsx(mt,{d:e,kecuali:n}),w.jsx(ot,{d:e,judul:e===b?`Bergabung dengan Ekosistem ChefGenie`:e.ajakan[0],teks:e===b?`Mari bersama membangun masa depan pangan Indonesia yang lebih baik.`:e.ajakan[1]})]}),w.jsx(st,{d:e}),i&&!o&&w.jsx(`button`,{type:`button`,className:`tombol utama sorot`,style:{left:i.x,top:i.y},onMouseDown:e=>e.preventDefault(),onClick:()=>s(Ee(e,n,i.teks)),children:`Bagikan kutipan`}),o&&w.jsx(we,{it:o,tutup:()=>{s(null),a(null)}})]})},{d:h[Tt]??b,id:Et}):w.jsx(function({slug:e}){let t=h[e];return w.jsxs(w.Fragment,{children:[w.jsx(at,{d:t,ajakan:[`#ajakan`,`Beri Masukan`],menu:[[`#masalah`,`Masalah`],[`#cara`,`Cara Kerja`],[`#perjalanan`,`Ekosistem`],...pt?[[`#artikel`,`Artikel`]]:[]]}),w.jsxs(`main`,{style:{"--accent":t.aksen},children:[w.jsxs(`section`,{className:`hero hero-divisi`,id:`awal`,children:[w.jsx(`div`,{className:`hero-foto`,children:w.jsx(`img`,{src:wt[`../aset/kartu-${e}.webp`],width:`680`,height:`700`,fetchPriority:`high`,alt:`Ilustrasi ${t.nama}`})}),w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`hero-teks`,children:[w.jsx(rt,{ikon:e,children:t.kategori}),w.jsx(`h1`,{children:t.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:t.ringkas}),w.jsxs(`div`,{className:`deret`,children:[w.jsx(tt,{href:`#cara`,children:t.cta}),w.jsx(tt,{jenis:`kedua`,panah:!1,href:`#masalah`,children:`Masalah yang Diselesaikan`})]})]})})]}),w.jsx(`section`,{className:`masalah`,id:`masalah`,"aria-labelledby":`j-masalah`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-masalah`,label:`Masalah dan Jawaban`,judul:`Masalah yang kami lihat`,children:t.cerita}),w.jsx(`ul`,{children:t.jawaban.map(([e,n])=>w.jsxs(`li`,{children:[w.jsx(`h3`,{children:e}),w.jsxs(`p`,{children:[w.jsxs(`b`,{children:[`Jawaban `,t.nama]}),n]})]},e))})]})}),w.jsx(`section`,{className:`cara`,id:`cara`,"aria-labelledby":`j-cara`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-cara`,judul:`Cara kerjanya`}),w.jsx(`ol`,{children:t.langkah.map(([e,t],n)=>w.jsxs(`li`,{children:[w.jsx(`span`,{className:`nomor`,children:n+1}),w.jsx(`h3`,{children:e}),w.jsx(`p`,{children:t})]},e))})]})}),w.jsx(`section`,{className:`pengguna`,"aria-labelledby":`j-pengguna`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-pengguna`,children:`Untuk siapa`}),w.jsx(`dl`,{children:t.pengguna.map(([e,t])=>w.jsxs(`div`,{children:[w.jsx(`dt`,{children:e}),w.jsx(`dd`,{children:t})]},e))})]}),w.jsxs(`aside`,{children:[w.jsxs(`h2`,{children:[w.jsx(`span`,{className:`bulat`,children:w.jsx(lt,{n:e})}),`Sampai mana sekarang`]}),w.jsxs(`p`,{children:[t.nama,` masih berupa ide yang sedang kami siapkan, dan belum dibuka untuk umum.`]}),w.jsx(`p`,{children:t.mulai}),w.jsxs(nt,{href:_(t),children:[`Baca dokumen `,t.nama]})]})]})}),w.jsx(Ct,{aktif:e,judul:`${t.nama} dalam Ekosistem ChefGenie`}),w.jsx(mt,{d:t}),w.jsx(ot,{d:t,judul:t.ajakan[0],teks:t.ajakan[1]})]}),w.jsx(st,{d:t})]})},{slug:Tt}));
